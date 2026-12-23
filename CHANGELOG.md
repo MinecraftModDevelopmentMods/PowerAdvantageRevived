@@ -3,6 +3,8 @@
 ## 3.2.0 (unreleased)
 
 - Update MMDLib dependency (now requires 2.0.2 or later, and NeoForge 21.1.265 or later)
+- Restore the `c:bars`, `c:bars/iron` and `c:bars/steel` item tags lost in the port. The Steel Frame recipe uses
+  `c:bars/steel`, and the Fluid Drain and Fluid Discharge accept any `c:bars` again, as in 2.x.
 - Machines are moving to MMDLib 2.0.2's XML machine definitions (`mmdlib/machine/*.xml`). Worlds from Power
   Advantage 3.0 and later keep their machines and contents; worlds from the 2.x series are not supported.
   - The Portable Fluid Tank and Metal Fluid Tank are XML machines. Their screens are now MMDLib's standard machine

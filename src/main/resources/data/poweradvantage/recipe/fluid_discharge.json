@@ -7,7 +7,7 @@
   ],
   "key": {
     "x": {
-      "item": "minecraft:iron_bars"
+      "tag": "c:bars"
     },
     "w": {
       "tag": "c:plates/steel"
