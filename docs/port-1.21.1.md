@@ -1,10 +1,10 @@
 # Power Advantage on NeoForge 1.21.1
 
-Requires Java 21, NeoForge 21.1.265, and the MMDLib 2.0 API with
+Requires Java 21, NeoForge 21.1.265, and the MMDLib 2.1 API (2.1.1 or later) with
 `StandaloneBlock.blockEntityData`, `BlockContext.blockEntity`, and
 `RuntimeContentRegistrar.blockEntityTypes`.
 
-MMDLib comes from `maven.moddev.zone` as `zone.moddev.mc.lib:mmdlib:2.0.+`,
+MMDLib comes from `maven.moddev.zone` as `zone.moddev.mc.lib:mmdlib` in the `[2.1.1,2.2)` range,
 restricted to the `+Neo` builds. Maven-local is excluded for that group so an
 older local build cannot silently replace the published one. MMDLib remains a
 separate required mod when installing the built Power Advantage JAR.
@@ -42,7 +42,7 @@ removes a source it cannot hold. Collection supports `BucketPickup`, including
 waterlogged blocks. Discharge places into air or liquid space and delegates
 placement and dimension vaporization behavior to NeoForge's `FluidUtil`.
 
-Right-click a machine to open its MMDLib 2.0 XML screen, which uses MMDLib's
+Right-click a machine to open its MMDLib XML screen, which uses MMDLib's
 generic menu, synchronized getter values, and fluid or energy gauge. Use fluid
 containers on the block to fill or empty its tank. Machine screen definitions
 live in `mmdlib/screen/` and are selected by block-entity type; the shared

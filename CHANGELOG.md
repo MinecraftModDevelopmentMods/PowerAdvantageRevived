@@ -1,6 +1,12 @@
 # Changelog
 
-## 3.2.0 (unreleased)
+## 3.2.2 (unreleased)
+
+- Update MMDLib dependency (now requires 2.1.1 or later; NeoForge 21.1.265 or later as before)
+  - The Fluid Intake and Output Pumps register with MMDLib 2.1's split addon capabilities (`TRANSFER` for the
+    transfer, `ADDON` for slot placement). They still allow several pumps in one fluid group, as under 2.0.
+
+## 3.2.0
 
 - Update MMDLib dependency (now requires 2.0.2 or later, and NeoForge 21.1.265 or later)
 - Restore the `c:bars`, `c:bars/iron` and `c:bars/steel` item tags lost in the port. The Steel Frame recipe uses

@@ -1,9 +1,11 @@
 package zone.moddev.mc.poweradvantage.machine;
 
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import zone.moddev.mc.lib.api.automation.AddonCapabilities;
 import zone.moddev.mc.lib.api.automation.AddonSpec;
+import zone.moddev.mc.lib.api.automation.InventoryAddon;
 import zone.moddev.mc.lib.api.automation.ResourceType;
 import zone.moddev.mc.lib.api.capabilities.IoMode;
 import zone.moddev.mc.poweradvantage.init.ModContent;
@@ -53,13 +55,28 @@ public final class FluidPumps {
     }
 
     /**
-     * Makes one item an MMDLib inventory addon with a fixed specification.
+     * Makes one item an MMDLib inventory addon with a fixed specification. Since MMDLib 2.1 a transfer addon exposes
+     * two capabilities: {@link AddonCapabilities#TRANSFER} carries the transfer itself and
+     * {@link AddonCapabilities#ADDON} says which resource groups the item fits. The pumps allow parallel installs,
+     * as MMDLib's own fluid puller and pusher do, so a group can hold several of them as it could under 2.0.
      *
      * @param event NeoForge capability registration event
      * @param item pump item
      * @param spec what the pump moves, which way, how much and how often
      */
     private static void register(RegisterCapabilitiesEvent event, Item item, AddonSpec spec) {
-        event.registerItem(AddonCapabilities.ADDON, (stack, context) -> addon -> spec, item);
+        InventoryAddon addon = new InventoryAddon() {
+            @Override
+            public ResourceType<?> resource(ItemStack stack) {
+                return spec.resource();
+            }
+
+            @Override
+            public boolean allowsParallel(ItemStack stack) {
+                return true;
+            }
+        };
+        event.registerItem(AddonCapabilities.TRANSFER, (stack, context) -> spec, item);
+        event.registerItem(AddonCapabilities.ADDON, (stack, context) -> addon, item);
     }
 }

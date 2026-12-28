@@ -1,6 +1,6 @@
 # Power Advantage developer documentation
 
-This checkout targets Minecraft 1.21.1, NeoForge and the matching MMDLib 2.0 alpha
+This checkout targets Minecraft 1.21.1, NeoForge and the MMDLib 2.1
 API. Start with the subsystem you intend to extend:
 
 - [Fluid pipe networks](fluid-networks.md): architecture, transfer/lifecycle walkthrough,
